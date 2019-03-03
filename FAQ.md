@@ -78,3 +78,22 @@ VALUES
 ```
 
 mysqlコマンドやmysqlのクライアント(Sequel Pro, MySQL Workbenchなど)で実行する方法の他に、 [initialize.sql](https://github.com/php-book/php-qa-plaza/blob/master/Docker/mysql/sqls/initialize.sql) に追加してコンテナの初回起動時に実行する方法があります。
+
+## テスト編
+### Q. phpunitが実行できません
+#### ① phpunitのインストールは完了していますか？
+第1刷では本編の記述に誤りがあり、phpunitをComposerでインストールする必要があります。  
+`composer.json`を開き、[このようにphpunitがインストールされているか確認](https://github.com/php-book/php-qa-plaza/blob/chapter-10/app/composer.json#L19)してください。
+
+詳細は[正誤表](https://github.com/php-book/php-qa-plaza/wiki/%E6%AD%A3%E8%AA%A4%E8%A1%A8#p200-section10-03-%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E5%AE%9F%E8%A1%8C%E4%BE%8B)を確認して下さい。
+
+### Q. phpunitを実行するとエラーになります
+phpunitを実行してもエラーが出る場合は以下を確認してください。
+
+- テスト用のDBである `test` データベースは作成されていますか？
+    - `CREATE DATABASE test;` で作成できます。
+- app.phpにテスト用のDB情報は設定していますか？
+    - 以下の2つの方法があります
+        - [docker-compose.ymlなどから環境変数 DATABASE_TEST_URL で設定する方法](https://github.com/php-book/php-qa-plaza/blob/chapter-10/docker-compose.yml#L17)
+        - [app.phpでhostやusername, passwordを設定する方法](https://github.com/php-book/php-qa-plaza/blob/chapter-10/app/config/app.default.php#L299)
+
