@@ -19,7 +19,7 @@ https://github.com/php-book/php-qa-plaza/wiki
 ごく稀にコンテナが謎のエラーで立ち上がらなかったり上手く動作しない場合があります。エラーメッセージに何も出ていないのにそのような状態に陥った場合は、コンテナを再起動・再ビルドすることで解決することがあります。
 
 ```
-// コンテナを再ビルドする
+// コンテナを再ビルドする (--no-cache でキャッシュを使わずにビルドできる)
 $ docker-compose build --no-cache
 $ docker-compose up -d
 ```
